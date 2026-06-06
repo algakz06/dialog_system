@@ -1,0 +1,53 @@
+dialog_id,step,user_text,bot_text,expected_intent,expected_slots,expected_action,predicted_intent,predicted_slots,actual_action,status
+d01_book_basic,1,Здравствуйте!,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d01_book_basic,2,Хочу записаться к кардиологу,"Уточните, пожалуйста, желаемую дату приёма.",book_appointment,{'doctor': 'кардиолог'},ask_date,book_appointment,{'doctor': 'кардиолог'},ask_date,in_progress
+d01_book_basic,3,Запишите на 20 марта,На какое время вам удобно?,book_appointment,{'date': '2025-03-20'},ask_time,book_appointment,{'date': '2025-03-20'},ask_time,in_progress
+d01_book_basic,4,в 15:00,На чьё имя оформить запись?,book_appointment,{'time': '15:00'},ask_patient_name,book_appointment,{'time': '15:00'},ask_patient_name,in_progress
+d01_book_basic,5,Меня зовут Иван Петров,Готово! Записал(а) Иван Петров к врачу «кардиолог» на 2025-03-20 в 15:00.,book_appointment,{'patient_name': 'Иван Петров'},confirm_booking,book_appointment,{'patient_name': 'Иван Петров'},confirm_booking,completed
+d02_schedule_then_book,1,Добрый день,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d02_schedule_then_book,2,Подскажите расписание невролога,Врач «невролог» принимает в будни с 09:00 до 18:00.,ask_doctor_schedule,{'doctor': 'невролог'},provide_schedule,ask_doctor_schedule,{'doctor': 'невролог'},provide_schedule,completed
+d02_schedule_then_book,3,Тогда запишите меня к неврологу,"Уточните, пожалуйста, желаемую дату приёма.",book_appointment,{'doctor': 'невролог'},ask_date,book_appointment,{'doctor': 'невролог'},ask_date,in_progress
+d02_schedule_then_book,4,на 2025-03-25,На какое время вам удобно?,book_appointment,{'date': '2025-03-25'},ask_time,book_appointment,{'date': '2025-03-25'},ask_time,in_progress
+d02_schedule_then_book,5,на 11:30,На чьё имя оформить запись?,book_appointment,{'time': '11:30'},ask_patient_name,book_appointment,{'time': '11:30'},ask_patient_name,in_progress
+d02_schedule_then_book,6,Пациент Анна Смирнова,Готово! Записал(а) Анна Смирнова к врачу «невролог» на 2025-03-25 в 11:30.,book_appointment,{'patient_name': 'Анна Смирнова'},confirm_booking,book_appointment,{'patient_name': 'Анна Смирнова'},confirm_booking,completed
+d03_cancel_basic,1,Привет,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d03_cancel_basic,2,Мне нужно отменить приём,Запись к какому врачу нужно отменить?,cancel_appointment,{},ask_doctor,cancel_appointment,{},ask_doctor,in_progress
+d03_cancel_basic,3,у стоматолога,"На какую дату оформлена запись, которую нужно отменить?",cancel_appointment,{'doctor': 'стоматолог'},ask_date,cancel_appointment,{'doctor': 'стоматолог'},ask_date,in_progress
+d03_cancel_basic,4,запись была на 18 марта,Запись к врачу «стоматолог» на 2025-03-18 отменена.,cancel_appointment,{'date': '2025-03-18'},cancel_booking,cancel_appointment,{'date': '2025-03-18'},cancel_booking,completed
+d03_cancel_basic,5,"Спасибо, до свидания","Спасибо за обращение, всего доброго!",goodbye,{},goodbye,goodbye,{},goodbye,completed
+d04_reschedule_basic,1,Добрый день!,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d04_reschedule_basic,2,Нужно перенести запись к терапевту,На какую дату перенести запись?,reschedule_appointment,{'doctor': 'терапевт'},ask_date,reschedule_appointment,{'doctor': 'терапевт'},ask_date,in_progress
+d04_reschedule_basic,3,на завтра,На какое время перенести запись?,reschedule_appointment,{'date': '2025-03-16'},ask_time,reschedule_appointment,{'date': '2025-03-16'},ask_time,in_progress
+d04_reschedule_basic,4,в 9 утра,"Готово! Новая дата приёма у «терапевт» — 2025-03-16, 09:00.",reschedule_appointment,{'time': '09:00'},confirm_reschedule,reschedule_appointment,{'time': '09:00'},confirm_reschedule,completed
+d04_reschedule_basic,5,"Спасибо большое, до свидания",Будьте здоровы! До свидания.,goodbye,{},goodbye,goodbye,{},goodbye,completed
+d05_slot_correction,1,Здравствуйте,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d05_slot_correction,2,Запишите к кардиологу на 20 марта в 10:00,На чьё имя оформить запись?,book_appointment,"{'doctor': 'кардиолог', 'date': '2025-03-20', 'time': '10:00'}",ask_patient_name,book_appointment,"{'doctor': 'кардиолог', 'date': '2025-03-20', 'time': '10:00'}",ask_patient_name,in_progress
+d05_slot_correction,3,"Ой, нет, лучше к неврологу",На чьё имя оформить запись?,book_appointment,{'doctor': 'невролог'},ask_patient_name,book_appointment,{'doctor': 'невролог'},ask_patient_name,in_progress
+d05_slot_correction,4,пусть будет 22 марта,"Назовите, пожалуйста, имя пациента.",book_appointment,{'date': '2025-03-22'},ask_patient_name,book_appointment,{'date': '2025-03-22'},ask_patient_name,in_progress
+d05_slot_correction,5,Меня зовут Олег,Готово! Записал(а) Олег к врачу «невролог» на 2025-03-22 в 10:00.,book_appointment,{'patient_name': 'Олег'},confirm_booking,book_appointment,{'patient_name': 'Олег'},confirm_booking,completed
+d06_typos_bare_name,1,Здравствйте,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d06_typos_bare_name,2,хочу записаца к лору,"Уточните, пожалуйста, желаемую дату приёма.",book_appointment,{'doctor': 'лор'},ask_date,book_appointment,{'doctor': 'лор'},ask_date,in_progress
+d06_typos_bare_name,3,на 19.03,На какое время вам удобно?,book_appointment,{'date': '2025-03-19'},ask_time,book_appointment,{'date': '2025-03-19'},ask_time,in_progress
+d06_typos_bare_name,4,в 14:00,На чьё имя оформить запись?,book_appointment,{'time': '14:00'},ask_patient_name,book_appointment,{'time': '14:00'},ask_patient_name,in_progress
+d06_typos_bare_name,5,Иван,"Запись подтверждена: Иван, врач «лор», 2025-03-19, 14:00.",book_appointment,{'patient_name': 'Иван'},confirm_booking,book_appointment,{'patient_name': 'Иван'},confirm_booking,completed
+d07_ambiguous_then_recover,1,Здравствуйте,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d07_ambiguous_then_recover,2,Мне бы это самое... ну вы поняли,"Извините, я вас не понял(а). Я могу записать, отменить или перенести приём, либо подсказать расписание врача.",fallback,{},fallback,fallback,{},fallback,in_progress
+d07_ambiguous_then_recover,3,врача хочу,"Не удалось распознать запрос. Уточните, пожалуйста, что вы хотите сделать?",fallback,{},fallback,fallback,{},fallback,in_progress
+d07_ambiguous_then_recover,4,запишите к окулисту,"Уточните, пожалуйста, желаемую дату приёма.",book_appointment,{'doctor': 'окулист'},ask_date,book_appointment,{'doctor': 'окулист'},ask_date,in_progress
+d07_ambiguous_then_recover,5,на 21 марта в 12:00,"Назовите, пожалуйста, имя пациента.",book_appointment,"{'date': '2025-03-21', 'time': '12:00'}",ask_patient_name,book_appointment,"{'date': '2025-03-21', 'time': '12:00'}",ask_patient_name,in_progress
+d07_ambiguous_then_recover,6,На имя Петрова Мария,"Запись подтверждена: Петрова Мария, врач «окулист», 2025-03-21, 12:00.",book_appointment,{'patient_name': 'Петрова Мария'},confirm_booking,book_appointment,{'patient_name': 'Петрова Мария'},confirm_booking,completed
+d08_out_of_order,1,Добрый вечер,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d08_out_of_order,2,Запишите меня на 25 марта в 16:30,К какому врачу или специалисту вас записать?,book_appointment,"{'date': '2025-03-25', 'time': '16:30'}",ask_doctor,book_appointment,"{'date': '2025-03-25', 'time': '16:30'}",ask_doctor,in_progress
+d08_out_of_order,3,к дерматологу,На чьё имя оформить запись?,book_appointment,{'doctor': 'дерматолог'},ask_patient_name,book_appointment,{'doctor': 'дерматолог'},ask_patient_name,in_progress
+d08_out_of_order,4,пациент Сергей Иванов,Готово! Записал(а) Сергей Иванов к врачу «дерматолог» на 2025-03-25 в 16:30.,book_appointment,{'patient_name': 'Сергей Иванов'},confirm_booking,book_appointment,{'patient_name': 'Сергей Иванов'},confirm_booking,completed
+d08_out_of_order,5,До свидания,"Спасибо за обращение, всего доброго!",goodbye,{},goodbye,goodbye,{},goodbye,completed
+d09_ambiguous_date,1,Привет,"Добрый день! Чем могу помочь: запись, отмена или перенос приёма?",greeting,{},greet,greeting,{},greet,in_progress
+d09_ambiguous_date,2,хочу перенести приём к гинекологу,На какую дату перенести запись?,reschedule_appointment,{'doctor': 'гинеколог'},ask_date,reschedule_appointment,{'doctor': 'гинеколог'},ask_date,in_progress
+d09_ambiguous_date,3,на следующий вторник,На какое время перенести запись?,reschedule_appointment,{'date': '2025-03-25'},ask_time,reschedule_appointment,{'date': '2025-03-18'},ask_time,in_progress
+d09_ambiguous_date,4,в 13:00,Перенёс(ла) запись к врачу «гинеколог» на 2025-03-18 в 13:00.,reschedule_appointment,{'time': '13:00'},confirm_reschedule,reschedule_appointment,{'time': '13:00'},confirm_reschedule,completed
+d09_ambiguous_date,5,"спасибо, до свидания","Спасибо за обращение, всего доброго!",goodbye,{},goodbye,goodbye,{},goodbye,completed
+d10_unrecognized_fail,1,эй,"Не удалось распознать запрос. Уточните, пожалуйста, что вы хотите сделать?",fallback,{},fallback,fallback,{},fallback,in_progress
+d10_unrecognized_fail,2,asdfgh,"Извините, я вас не понял(а). Я могу записать, отменить или перенести приём, либо подсказать расписание врача.",fallback,{},fallback,fallback,{},fallback,in_progress
+d10_unrecognized_fail,3,что ты умеешь?,"Не удалось распознать запрос. Уточните, пожалуйста, что вы хотите сделать?",fallback,{},fallback,fallback,{},fallback,failed
+d10_unrecognized_fail,4,ладно,"Извините, я вас не понял(а). Я могу записать, отменить или перенести приём, либо подсказать расписание врача.",fallback,{},fallback,fallback,{},fallback,failed
+d10_unrecognized_fail,5,забей,"Не удалось распознать запрос. Уточните, пожалуйста, что вы хотите сделать?",fallback,{},fallback,fallback,{},fallback,failed
